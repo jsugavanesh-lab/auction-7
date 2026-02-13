@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AuctionHub Admin Dashboard - Manage platform analytics and users">
+    <meta name="keywords" content="admin dashboard, analytics, user management, marketplace">
+    <meta name="author" content="AuctionHub">
+    <title>Admin Dashboard - AuctionHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="shadow-sm bg-dark text-white">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold" href="dashboard.html">
+                    Auction<span class="text-primary">Hub</span> Admin
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#users">
+                                <i class="bi bi-people"></i> Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#auctions">
+                                <i class="bi bi-gavel"></i> Auctions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#orders">
+                                <i class="bi bi-box-seam"></i> Orders
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#messages">
+                                <i class="bi bi-envelope"></i> Messages
+                                <span class="badge bg-danger ms-1">5</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#reports">
+                                <i class="bi bi-file-earmark-text"></i> Reports
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="dropdown ms-3">
+                        <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> Admin
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="admin-settings.html">Settings</a></li>
+                            <li><a class="dropdown-item" href="admin-profile.html">Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Admin Dashboard Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h4 class="text-white mb-4">Admin Panel</h4>
+            <ul class="nav flex-column">
+                <li><a class="nav-link text-white active" href="#overview">
+                    <i class="bi bi-speedometer2"></i> Overview
+                </a></li>
+                <li><a class="nav-link text-white" href="#analytics">
+                    <i class="bi bi-graph-up"></i> Analytics
+                </a></li>
+                <li><a class="nav-link text-white" href="#users">
+                    <i class="bi bi-people"></i> Users
+                    <span class="badge bg-warning ms-auto">New</span>
+                </a></li>
+                <li><a class="nav-link text-white" href="#vendors">
+                    <i class="bi bi-shop"></i> Vendors
+                </a></li>
+                <li><a class="nav-link text-white" href="#auctions">
+                    <i class="bi bi-gavel"></i> Auctions
+                </a></li>
+                <li><a class="nav-link text-white" href="#orders">
+                    <i class="bi bi-box-seam"></i> Orders
+                </a></li>
+                <li><a class="nav-link text-white" href="#payments">
+                    <i class="bi bi-credit-card"></i> Payments
+                </a></li>
+                <li><a class="nav-link text-white" href="#messages">
+                    <i class="bi bi-envelope"></i> Messages
+                    <span class="badge bg-danger ms-auto">5</span>
+                </a></li>
+                <li><a class="nav-link text-white" href="#reports">
+                    <i class="bi bi-file-earmark-text"></i> Reports
+                </a></li>
+                <li><a class="nav-link text-white" href="#settings">
+                    <i class="bi bi-gear"></i> Settings
+                </a></li>
+            </ul>
+        </div>
+
+        <!-- Content -->
+        <div class="dashboard-content">
+            <!-- Overview Section -->
+            <div id="overview" class="content-section">
+                <h2>Dashboard Overview</h2>
+                <p class="text-muted mb-4">Welcome back! Here's what's happening on AuctionHub today.</p>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6>Total Users</h6>
+                                <h3>12,456</h3>
+                                <small class="text-success"><i class="bi bi-arrow-up"></i> 12% from last month</small>
+                            </div>
+                            <div style="font-size: 2rem; color: var(--primary);">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6>Active Auctions</h6>
+                                <h3>3,847</h3>
+                                <small class="text-success"><i class="bi bi-arrow-up"></i> 8% from last month</small>
+                            </div>
+                            <div style="font-size: 2rem; color: var(--primary);">
+                                <i class="bi bi-gavel"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6>Total Revenue</h6>
+                                <h3>$458,290</h3>
+                                <small class="text-success"><i class="bi bi-arrow-up"></i> 23% from last month</small>
+                            </div>
+                            <div style="font-size: 2rem; color: var(--primary);">
+                                <i class="bi bi-currency-dollar"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6>Total Orders</h6>
+                                <h3>8,234</h3>
+                                <small class="text-warning"><i class="bi bi-arrow-right"></i> 3% from last month</small>
+                            </div>
+                            <div style="font-size: 2rem; color: var(--primary);">
+                                <i class="bi bi-box-seam-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row mt-4">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <h4>Revenue Overview</h4>
+                            <canvas id="revenueChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <h4>User Distribution</h4>
+                            <canvas id="userChart" width="200" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card mt-4">
+                    <h4>Recent Activity</h4>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2 mins ago</td>
+                                    <td>john_doe</td>
+                                    <td>Placed bid on Vintage Watch</td>
+                                    <td><span class="badge bg-success">Success</span></td>
+                                </tr>
+                                <tr>
+                                    <td>5 mins ago</td>
+                                    <td>premium_antiques</td>
+                                    <td>Created new auction</td>
+                                    <td><span class="badge bg-success">Success</span></td>
+                                </tr>
+                                <tr>
+                                    <td>12 mins ago</td>
+                                    <td>sarah_j</td>
+                                    <td>Completed purchase</td>
+                                    <td><span class="badge bg-success">Success</span></td>
+                                </tr>
+                                <tr>
+                                    <td>18 mins ago</td>
+                                    <td>mike_c</td>
+                                    <td>Failed payment</td>
+                                    <td><span class="badge bg-danger">Failed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>25 mins ago</td>
+                                    <td>new_user123</td>
+                                    <td>Registered account</td>
+                                    <td><span class="badge bg-info">New</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="users" class="content-section" style="display: none;">
+                <h2>User Management</h2>
+                
+                <div class="card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <input type="text" class="form-control" placeholder="Search users..." style="width: 300px;">
+                        </div>
+                        <button class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Add User
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Type</th>
+                                    <th>Joined</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#001</td>
+                                    <td>John Doe</td>
+                                    <td>john@example.com</td>
+                                    <td><span class="badge bg-primary">Buyer</span></td>
+                                    <td>Jan 15, 2024</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Suspend</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#002</td>
+                                    <td>Premium Antiques</td>
+                                    <td>info@premium.com</td>
+                                    <td><span class="badge bg-warning">Vendor</span></td>
+                                    <td>Dec 20, 2023</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Suspend</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#003</td>
+                                    <td>Sarah Johnson</td>
+                                    <td>sarah@example.com</td>
+                                    <td><span class="badge bg-primary">Buyer</span></td>
+                                    <td>Feb 1, 2024</td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success">Approve</button>
+                                        <button class="btn btn-sm btn-danger">Reject</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="content-section" style="display: none;">
+                <h2>Orders Management</h2>
+                
+                <div class="card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <select class="form-control" style="width: 200px;">
+                                <option>All Status</option>
+                                <option>Pending</option>
+                                <option>Processing</option>
+                                <option>Shipped</option>
+                                <option>Delivered</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">
+                            <i class="bi bi-download"></i> Export Orders
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Item</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-2024-001</td>
+                                    <td>John Smith</td>
+                                    <td>Vintage Watch</td>
+                                    <td>$2,450</td>
+                                    <td>Feb 10, 2024</td>
+                                    <td><span class="badge bg-warning">Processing</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">View</button>
+                                        <button class="btn btn-sm btn-success">Mark Shipped</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-2024-002</td>
+                                    <td>Sarah Johnson</td>
+                                    <td>Antique Vase</td>
+                                    <td>$850</td>
+                                    <td>Feb 9, 2024</td>
+                                    <td><span class="badge bg-info">Shipped</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Track</button>
+                                        <button class="btn btn-sm btn-success">Mark Delivered</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div id="messages" class="content-section" style="display: none;">
+                <h2>Messages & Support</h2>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <h4>Inbox</h4>
+                            <div class="list-group">
+                                <a href="#" class="list-group-item list-group-item-action active">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">John Doe</h6>
+                                        <small>2 hours ago</small>
+                                    </div>
+                                    <p class="mb-1">Question about shipping...</p>
+                                    <small class="text-primary">Unread</small>
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">Premium Antiques</h6>
+                                        <small>5 hours ago</small>
+                                    </div>
+                                    <p class="mb-1">Issue with auction listing...</p>
+                                    <small class="text-muted">Read</small>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card">
+                            <h4>Message Details</h4>
+                            <div class="message-content">
+                                <div class="mb-3">
+                                    <strong>From:</strong> John Doe (john@example.com)<br>
+                                    <strong>Date:</strong> Feb 12, 2024, 2:30 PM<br>
+                                    <strong>Subject:</strong> Question about shipping
+                                </div>
+                                <div class="border p-3 mb-3">
+                                    Hi, I won the auction for the vintage watch and was wondering about the shipping timeline. When can I expect to receive it?
+                                </div>
+                                <div class="form-group">
+                                    <label>Reply</label>
+                                    <textarea class="form-control" rows="4" placeholder="Type your reply..."></textarea>
+                                </div>
+                                <button class="btn btn-primary">Send Reply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="content-section" style="display: none;">
+                <h2>Reports & Analytics</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <h4>Generate Reports</h4>
+                            <div class="form-group">
+                                <label>Report Type</label>
+                                <select class="form-control">
+                                    <option>Sales Report</option>
+                                    <option>User Activity Report</option>
+                                    <option>Financial Report</option>
+                                    <option>Auction Performance Report</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Date Range</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>To Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <button class="btn btn-primary">Generate Report</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <h4>Recent Reports</h4>
+                            <div class="list-group">
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">Monthly Sales Report</h6>
+                                        <small>Jan 31, 2024</small>
+                                    </div>
+                                    <p class="mb-1">Generated successfully</p>
+                                    <button class="btn btn-sm btn-outline-primary">Download</button>
+                                </a>
+                                <a href="#" class="list-group-item list-group-item-action">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">User Activity Report</h6>
+                                        <small>Jan 15, 2024</small>
+                                    </div>
+                                    <p class="mb-1">Generated successfully</p>
+                                    <button class="btn btn-sm btn-outline-primary">Download</button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart');
+            if (revenueCtx) {
+                new Chart(revenueCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Revenue',
+                            data: [30000, 35000, 32000, 40000, 38000, 45000],
+                            borderColor: 'rgb(13, 110, 253)',
+                            backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Monthly Revenue Trend'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '$' + value.toLocaleString();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // User Distribution Chart
+            const userCtx = document.getElementById('userChart');
+            if (userCtx) {
+                new Chart(userCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Buyers', 'Vendors', 'Admins'],
+                        datasets: [{
+                            data: [8500, 3900, 56],
+                            backgroundColor: [
+                                'rgb(13, 110, 253)',
+                                'rgb(255, 193, 7)',
+                                'rgb(25, 135, 84)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'User Types'
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
+        // Navigation
+        document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show selected section
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                }
+            });
+        });
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logging out...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Simulate real-time updates
+        setInterval(() => {
+            console.log('Admin dashboard data refreshed');
+        }, 30000);
+    </script>
+</body>
+</html>

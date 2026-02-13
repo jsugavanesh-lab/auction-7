@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Auction Details - Bid on amazing items at AuctionHub">
+    <meta name="keywords" content="auction details, bidding, live auction, marketplace">
+    <meta name="author" content="AuctionHub">
+    <title>Auction Details - AuctionHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Common Header -->
+    <header class="shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold" href="index.html">
+                    Auction<span class="text-primary">Hub</span>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+
+                    <div class="dropdown ms-3">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> My Account
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+                            <li><a class="dropdown-item" href="my-auctions.html">My Auctions</a></li>
+                            <li><a class="dropdown-item" href="bid-history.html">Bid History</a></li>
+                            <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="btn btn-outline-secondary ms-3">
+                        <i class="bi bi-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Auction Details Section -->
+    <section class="section" style="margin-top: 100px;">
+        <div class="container">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="col-md-8">
+                    <!-- Breadcrumb -->
+                    <nav aria-label="breadcrumb" class="mb-3">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a href="categories.html">Jewelry</a></li>
+                            <li class="breadcrumb-item"><a href="categories.html">Watches</a></li>
+                            <li class="breadcrumb-item active">Vintage Rolex Watch</li>
+                        </ol>
+                    </nav>
+
+                    <!-- Images Gallery -->
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div id="mainImage" class="text-center">
+                                <img src="https://via.placeholder.com/600x400/0d6efd/ffffff?text=Vintage+Rolex+Watch" alt="Main Image" class="img-fluid rounded main-image">
+                                <div class="image-zoom-hint">
+                                    <i class="bi bi-zoom-in"></i> Click to zoom
+                                </div>
+                            </div>
+
+                    <!-- Auction Information -->
+                    <div class="card mb-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h1 id="auction-title">Vintage Rolex Submariner Watch</h1>
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <span class="badge bg-info">Jewelry</span>
+                                    <span class="badge bg-secondary">Watches</span>
+                                    <span class="badge bg-success">Excellent Condition</span>
+                                </div>
+                                <div class="text-muted">
+                                    <i class="bi bi-geo-alt"></i> New York, USA | 
+                                    <i class="bi bi-eye"></i> 1,234 views | 
+                                    <i class="bi bi-heart"></i> 89 watchers
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-danger" onclick="toggleFavorite(this)">
+                                <i class="bi bi-heart"></i> Add to Favorites
+                            </button>
+                        </div>
+
+                        <!-- Auction Status -->
+                        <div class="alert alert-info d-flex align-items-center">
+                            <i class="bi bi-info-circle me-2"></i>
+                            <div>
+                                <strong>Auction Status:</strong> <span id="auction-status">Active</span><br>
+                                <strong>Time Remaining:</strong> <span id="auction-timer" class="countdown">Loading...</span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <h4>Description</h4>
+                        <div id="auction-description">
+                            <p>This stunning vintage Rolex Submariner watch from the 1960s is a true collector's piece. The watch features a classic black dial with luminous hour markers, a stainless steel case, and an automatic movement.</p>
+                            
+                            <h5>Key Features:</h5>
+                            <ul>
+                                <li>Vintage 1960s Rolex Submariner</li>
+                                <li>Automatic movement</li>
+                                <li>Stainless steel case and bracelet</li>
+                                <li>Black dial with luminous markers</li>
+                                <li>Original box and papers included</li>
+                                <li>Fully serviced and in working condition</li>
+                            </ul>
+
+                            <h5>Condition:</h5>
+                            <p>The watch is in excellent condition for its age with minor signs of wear consistent with normal use. The crystal is clear, the bezel rotates smoothly, and the bracelet has minimal stretch.</p>
+
+                            <h5>Authentication:</h5>
+                            <p>This watch has been authenticated by our expert team and comes with a certificate of authenticity.</p>
+                        </div>
+
+                        <!-- Specifications -->
+                        <h4>Specifications</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Brand:</strong></td>
+                                        <td>Rolex</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Model:</strong></td>
+                                        <td>Submariner</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Year:</strong></td>
+                                        <td>1965</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Movement:</strong></td>
+                                        <td>Automatic</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Case Size:</strong></td>
+                                        <td>40mm</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Material:</strong></td>
+                                        <td>Stainless Steel</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Water Resistance:</strong></td>
+                                        <td>200m</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Reference:</strong></td>
+                                        <td>5513</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Information -->
+                        <h4>Shipping Information</h4>
+                        <div class="alert alert-secondary">
+                            <i class="bi bi-truck me-2"></i>
+                            <strong>Shipping:</strong> Free shipping within the United States. International shipping available for additional fee.<br>
+                            <strong>Handling Time:</strong> 1-2 business days<br>
+                            <strong>Delivery Time:</strong> 3-5 business days (US), 7-14 business days (International)
+                        </div>
+
+                        <!-- Return Policy -->
+                        <h4>Return Policy</h4>
+                        <div class="alert alert-warning">
+                            <i class="bi bi-arrow-return-left me-2"></i>
+                            <strong>Returns:</strong> 14-day return policy. Buyer pays return shipping. Item must be returned in original condition.<br>
+                            <strong>Authenticity Guarantee:</strong> 100% authentic or your money back.
+                        </div>
+                    </div>
+
+                    <!-- Bid History -->
+                    <div class="card mb-4">
+                        <h4>Bid History</h4>
+                        <div id="bidHistory-auction1" class="bid-history">
+                            <div class="bid-entry">
+                                <div class="bid-amount">$2,450</div>
+                                <div class="bid-time">2 minutes ago</div>
+                                <div class="bid-user">***45</div>
+                            </div>
+                            <div class="bid-entry">
+                                <div class="bid-amount">$2,400</div>
+                                <div class="bid-time">15 minutes ago</div>
+                                <div class="bid-user">***89</div>
+                            </div>
+                            <div class="bid-entry">
+                                <div class="bid-amount">$2,300</div>
+                                <div class="bid-time">1 hour ago</div>
+                                <div class="bid-user">***12</div>
+                            </div>
+                            <div class="bid-entry">
+                                <div class="bid-amount">$2,200</div>
+                                <div class="bid-time">2 hours ago</div>
+                                <div class="bid-user">***67</div>
+                            </div>
+                            <div class="bid-entry">
+                                <div class="bid-amount">$2,100</div>
+                                <div class="bid-time">3 hours ago</div>
+                                <div class="bid-user">***34</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-secondary mt-3" onclick="loadMoreBids()">Load More Bids</button>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-md-4">
+                    <!-- Bidding Panel -->
+                    <div class="card mb-4">
+                        <h4>Place Your Bid</h4>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Current Bid:</span>
+                                <span class="h4 text-primary" id="currentBid-auction1">$2,450</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Reserve Price:</span>
+                                <span>Not Met</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Bid Increment:</span>
+                                <span>$50</span>
+                            </div>
+                        </div>
+
+                        <form id="bidForm">
+                            <div class="form-group">
+                                <label>Your Maximum Bid ($)</label>
+                                <input type="number" class="form-control" id="bidAmount-auction1" min="2500" step="50" placeholder="Enter your bid">
+                                <small class="text-muted">Minimum bid: $2,500</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="autoBid">
+                                    Place automatic bids up to my maximum
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">Place Bid</button>
+                        </form>
+
+                        <div class="mt-3">
+                            <button class="btn btn-outline-success w-100 mb-2" id="buyNowBtn" style="display: none;">
+                                <i class="bi bi-lightning"></i> Buy It Now for $3,500
+                            </button>
+                        </div>
+
+                        <div class="alert alert-info mt-3">
+                            <i class="bi bi-shield-check"></i>
+                            <strong>Buyer Protection:</strong> Your purchase is protected by our guarantee.
+                        </div>
+                    </div>
+
+                    <!-- Seller Information -->
+                    <div class="card mb-4">
+                        <h4>Seller Information</h4>
+                        <div class="d-flex align-items-center mb-3">
+                            <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-shop" style="color: white; font-size: 1.5rem;"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Premium Antiques</h6>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                    4.8 (234 reviews)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <strong>Member Since:</strong> January 2020
+                        </div>
+                        <div class="mb-2">
+                            <strong>Total Sales:</strong> 1,245 items
+                        </div>
+                        <div class="mb-2">
+                            <strong>Response Rate:</strong> 98%
+                        </div>
+                        <div class="mb-3">
+                            <strong>Location:</strong> New York, USA
+                        </div>
+
+                        <button class="btn btn-outline-primary w-100 mb-2" onclick="contactSeller()">
+                            <i class="bi bi-envelope"></i> Contact Seller
+                        </button>
+                        <button class="btn btn-outline-secondary w-100" onclick="viewSellerProfile()">
+                            <i class="bi bi-person"></i> View Seller Profile
+                        </button>
+                    </div>
+
+                    <!-- Similar Items -->
+                    <div class="card">
+                        <h4>Similar Items</h4>
+                        <div class="similar-item mb-3">
+                            <div class="d-flex">
+                                <img src="https://via.placeholder.com/80x80/0d6efd/ffffff?text=Watch1" alt="Similar Item 1" class="rounded me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                                <div>
+                                    <h6 class="mb-1">Omega Seamaster</h6>
+                                    <p class="text-primary mb-1">$1,800</p>
+                                    <small class="text-muted">Ends in 2 days</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="similar-item mb-3">
+                            <div class="d-flex">
+                                <img src="https://via.placeholder.com/80x80/0d6efd/ffffff?text=Watch2" alt="Similar Item 2" class="rounded me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                                <div>
+                                    <h6 class="mb-1">Breitling Navitimer</h6>
+                                    <p class="text-primary mb-1">$2,100</p>
+                                    <small class="text-muted">Ends in 3 days</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="similar-item">
+                            <div class="d-flex">
+                                <img src="https://via.placeholder.com/80x80/0d6efd/ffffff?text=Watch3" alt="Similar Item 3" class="rounded me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                                <div>
+                                    <h6 class="mb-1">Tag Heuer Carrera</h6>
+                                    <p class="text-primary mb-1">$1,600</p>
+                                    <small class="text-muted">Ends in 1 day</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand -->
+                <div class="col-md-3">
+                    <h5>AuctionHub</h5>
+                    <p>Multi-vendor auction marketplace platform.</p>
+                </div>
+
+                <!-- Company -->
+                <div class="col-md-3">
+                    <h6>Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About</a></li>
+                        <li><a href="services.html" class="text-white">Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="col-md-3">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="text-white">Contact</a></li>
+                        <li><a href="pricing.html" class="text-white">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-md-3">
+                    <h6>Newsletter</h6>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Email">
+                        <button class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr>
+            <p class="text-center">© 2026 AuctionHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Initialize countdown timer
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set auction end time (7 days from now for demo)
+            const endTime = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).getTime();
+            startCountdown('auction-timer', endTime);
+        });
+
+        // Change main image
+        function changeMainImage(src) {
+            document.querySelector('#mainImage img').src = src.replace('150x150', '600x400');
+        }
+
+        // Toggle favorite
+        function toggleFavorite(button) {
+            const isFavorited = button.classList.contains('btn-danger');
+            
+            if (isFavorited) {
+                button.classList.remove('btn-danger');
+                button.classList.add('btn-outline-danger');
+                button.innerHTML = '<i class="bi bi-heart"></i> Add to Favorites';
+                showNotification('Removed from favorites', 'info');
+            } else {
+                button.classList.remove('btn-outline-danger');
+                button.classList.add('btn-danger');
+                button.innerHTML = '<i class="bi bi-heart-fill"></i> Favorited';
+                showNotification('Added to favorites!', 'success');
+            }
+        }
+
+        // Bid form submission
+        document.getElementById('bidForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const bidAmount = parseFloat(document.getElementById('bidAmount-auction1').value);
+            const currentBid = parseFloat(document.getElementById('currentBid-auction1').textContent.replace('$', ''));
+            const minBid = currentBid + 50; // Bid increment
+            
+            if (isNaN(bidAmount) || bidAmount < minBid) {
+                showNotification(`Minimum bid is $${minBid}`, 'error');
+                return;
+            }
+            
+            // Simulate bid placement
+            showNotification('Placing bid...', 'info');
+            
+            setTimeout(() => {
+                // Update current bid
+                document.getElementById('currentBid-auction1').textContent = `$${bidAmount.toFixed(2)}`;
+                
+                // Add to bid history
+                addToBidHistory('auction1', bidAmount);
+                
+                // Clear form
+                document.getElementById('bidAmount-auction1').value = '';
+                
+                showNotification('Bid placed successfully!', 'success');
+            }, 1000);
+        });
+
+        // Contact seller
+        function contactSeller() {
+            showNotification('Opening contact form...', 'info');
+            // In a real app, this would open a contact modal or redirect to messaging
+        }
+
+        // View seller profile
+        function viewSellerProfile() {
+            window.open('seller-profile.html?id=premium-antiques', '_blank');
+        }
+
+        // Load more bids
+        function loadMoreBids() {
+            showNotification('Loading more bids...', 'info');
+            // In a real app, this would load more bid history via AJAX
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logging out...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Update minimum bid dynamically
+        document.getElementById('currentBid-auction1').addEventListener('DOMSubtreeModified', function() {
+            const currentBid = parseFloat(this.textContent.replace('$', ''));
+            const minBid = currentBid + 50;
+            const bidInput = document.getElementById('bidAmount-auction1');
+            bidInput.min = minBid;
+            bidInput.placeholder = `Minimum bid: $${minBid}`;
+        });
+    </script>
+</body>
+</html>

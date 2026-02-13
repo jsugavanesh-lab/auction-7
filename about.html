@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About AuctionHub - Learn about our mission and team">
+    <meta name="keywords" content="about, auction, marketplace, team, mission">
+    <meta name="author" content="AuctionHub">
+    <title>About Us - AuctionHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Common Header -->
+    <header class="shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold" href="index.html">
+                    Auction<span class="text-primary">Hub</span>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link active">About</a></li>
+                        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+
+                    <a href="login.html" class="btn btn-primary ms-3">Login</a>
+                    <a href="register.html" class="btn btn-primary ms-2">Signup</a>
+
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="btn btn-outline-secondary ms-3">
+                        <i class="bi bi-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="navbar-brand fw-bold">
+                Auction<span class="text-primary">Hub</span>
+            </div>
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link active">About</a></li>
+                <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-buttons">
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <a href="register.html" class="btn btn-primary">Signup</a>
+                <button id="mobileThemeToggle" class="btn btn-outline-secondary">
+                    <i class="bi bi-moon"></i> Dark Mode
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- About Section -->
+    <section class="section" style="margin-top: 100px;">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="about-hero text-center mb-5">
+                <h1 class="fade-in">About AuctionHub</h1>
+                <p class="lead fade-in">Your Trusted Multi-Vendor Auction Marketplace</p>
+                <div class="hero-stats fade-in">
+                    <div class="stat-item">
+                        <div class="stat-number">50,000+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">$10M+</div>
+                        <div class="stat-label">Transactions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Satisfaction</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission Section -->
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mission-icon mb-4">
+                                <i class="bi bi-bullseye"></i>
+                            </div>
+                            <h3>Our Mission</h3>
+                            <p>To create a transparent, secure, and user-friendly auction marketplace that connects buyers with trusted vendors worldwide, making exceptional items accessible to everyone.</p>
+                        </div>
+                    </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mission-icon mb-4">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h3>Our Vision</h3>
+                            <p>To become the world's most trusted auction platform, revolutionizing how people discover, bid on, and acquire unique items.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Values Section -->
+            <div class="values-section mb-5">
+                <h2 class="text-center mb-4">Our Core Values</h2>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="value-card text-center">
+                            <div class="value-icon">
+                                <i class="bi bi-heart"></i>
+                            </div>
+                            <h4>Trust</h4>
+                            <p>We build trust through transparency, security, and exceptional customer service.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="value-card text-center">
+                            <div class="value-icon">
+                                <i class="bi bi-lightning"></i>
+                            </div>
+                            <h4>Innovation</h4>
+                            <p>We continuously improve our platform with cutting-edge technology and features.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="value-card text-center">
+                            <div class="value-icon">
+                                <i class="bi bi-people"></i>
+                            </div>
+                            <h4>Community</h4>
+                            <p>We foster a vibrant community of collectors, sellers, and enthusiasts.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="value-card text-center">
+                            <div class="value-icon">
+                                <i class="bi bi-award"></i>
+                            </div>
+                            <h4>Excellence</h4>
+                            <p>We strive for excellence in every aspect of our service and platform.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Section -->
+            <div class="row mb-5">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="text-center mb-4">Our Story</h2>
+                            <div class="story-content">
+                                <p>Founded in 2020, AuctionHub began with a simple idea: to create a better way for people to buy and sell unique items through online auctions. Our founders, experienced collectors and tech enthusiasts, saw the need for a more transparent, secure, and user-friendly platform in the auction marketplace.</p>
+                                
+                                <p>What started as a small team with a big dream has grown into a thriving community of over 50,000 users and thousands of trusted vendors. We've facilitated millions of dollars in transactions, helping people find rare collectibles, vintage treasures, and modern masterpieces.</p>
+                                
+                                <p>Today, AuctionHub stands as a testament to what's possible when you combine passion for collecting with cutting-edge technology and a commitment to exceptional user experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="team-section mb-5">
+                <h2 class="text-center mb-4">Meet Our Team</h2>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="team-member text-center">
+                            <img src="https://i.pinimg.com/736x/1e/7d/af/1e7daf41ee60542b0eb97f48e3bb65c3.jpg" alt="CEO" class="team-member-img rounded-circle mb-3">
+                            <h4>Sarah Johnson</h4>
+                            <p class="team-role">CEO & Founder</p>
+                            <p class="team-bio">Visionary leader with 15+ years in e-commerce and auction platforms.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="team-member text-center">
+                            <img src="https://i.pinimg.com/736x/ea/39/b7/ea39b716d738991779feb06c28b2e2d6.jpg" alt="CTO" class="team-member-img rounded-circle mb-3">
+                            <h4>Michael Chen</h4>
+                            <p class="team-role">CTO</p>
+                            <p class="team-bio">Tech expert ensuring platform security and innovation.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="team-member text-center">
+                            <img src="https://i.pinimg.com/1200x/b7/0f/df/b70fdf8dfa7dad55b6cfb484ba85691e.jpg" alt="COO" class="team-member-img rounded-circle mb-3">
+                            <h4>Emily Rodriguez</h4>
+                            <p class="team-role">COO</p>
+                            <p class="team-bio">Operations expert focused on user experience and community growth.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="team-member text-center">
+                            <img src="https://i.pinimg.com/1200x/28/47/20/28472009aeab382c75e0ef39a559f359.jpg" alt="CFO" class="team-member-img rounded-circle mb-3">
+                            <h4>David Kim</h4>
+                            <p class="team-role">CFO</p>
+                            <p class="team-bio">Financial strategist ensuring sustainable growth and profitability.</p>
+                            <div class="team-social">
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Section -->
+            <div class="achievements-section mb-5">
+                <h2 class="text-center mb-4">Our Achievements</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="achievement-card text-center">
+                            <div class="achievement-icon">
+                                <i class="bi bi-trophy-fill"></i>
+                            </div>
+                            <h4>Industry Leader</h4>
+                            <p>Recognized as the fastest-growing auction platform in 2023</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="achievement-card text-center">
+                            <div class="achievement-icon">
+                                <i class="bi bi-shield-fill-check"></i>
+                            </div>
+                            <h4>Security Certified</h4>
+                            <p>PCI-DSS Level 1 compliant with bank-level encryption</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="achievement-card text-center">
+                            <div class="achievement-icon">
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <h4>4.9/5 Rating</h4>
+                            <p>Maintained excellent user satisfaction across all platforms</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <div class="text-center">
+                    <h2>Join Our Community</h2>
+                    <p>Ready to discover amazing items and connect with trusted sellers?</p>
+                    <div class="cta-buttons">
+                        <a href="register.html" class="btn btn-primary btn-lg me-3">Get Started</a>
+                        <a href="contact.html" class="btn btn-outline-secondary btn-lg">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand -->
+                <div class="col-md-3">
+                    <h5>AuctionHub</h5>
+                    <p>Multi-vendor auction marketplace platform.</p>
+                </div>
+
+                <!-- Company -->
+                <div class="col-md-3">
+                    <h6>Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About</a></li>
+                        <li><a href="services.html" class="text-white">Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="col-md-3">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="text-white">Contact</a></li>
+                        <li><a href="pricing.html" class="text-white">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-md-3">
+                    <h6>Newsletter</h6>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Email">
+                        <button class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr>
+            <p class="text-center">© 2026 AuctionHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AuctionHub multi-vendor auction marketplace platform">
+    <meta name="keywords" content="auction, bidding, marketplace, multi vendor">
+    <meta name="author" content="AuctionHub">
+    <title>AuctionHub - Multi-Vendor Auction Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Common Header -->
+    <header class="shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold" href="index.html">
+                    Auction<span class="text-primary">Hub</span>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+
+                    <a href="login.html" class="btn btn-primary ms-3">Login</a>
+                    <a href="register.html" class="btn btn-primary ms-2">Signup</a>
+
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="btn btn-outline-secondary ms-3">
+                        <i class="bi bi-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="navbar-brand fw-bold">
+                Auction<span class="text-primary">Hub</span>
+            </div>
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-buttons">
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <a href="register.html" class="btn btn-primary">Signup</a>
+                <button id="mobileThemeToggle" class="btn btn-outline-secondary">
+                    <i class="bi bi-moon"></i> Dark Mode
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Discover Amazing Auctions</h1>
+            <p class="fade-in">Bid on unique items from trusted vendors worldwide</p>
+            
+            <!-- Search Auction Bar -->
+            <div class="search-bar fade-in">
+                <input type="text" id="searchInput" placeholder="Search for auctions, items, or categories...">
+                <button onclick="performSearch()">Search</button>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="hero-stats fade-in">
+                <div class="stat-item">
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">Active Auctions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100,000+</div>
+                    <div class="stat-label">Happy Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$10M+</div>
+                    <div class="stat-label">Total Value</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Live Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Now -->
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-in">🔥 Trending Now</h2>
+            <div class="trending-auctions fade-in">
+                <div class="trending-item">
+                    <span class="trending-badge">HOT</span>
+                    <img src="https://i.pinimg.com/1200x/d2/14/ee/d214ee02f8014b349d9b6af8deb23b9c.jpg" alt="Rare Art">
+                    <h4>Rare Abstract Art Piece</h4>
+                    <p class="trending-price">$12,500</p>
+                    <div class="trending-info">
+                        <span><i class="bi bi-eye"></i> 2,341 views</span>
+                        <span><i class="bi bi-heart"></i> 156 bids</span>
+                    </div>
+                </div>
+                <div class="trending-item">
+                    <span class="trending-badge">TRENDING</span>
+                    <img src="https://i.pinimg.com/1200x/94/b6/b9/94b6b90167e347885da46838423dfc6a.jpg" alt="Vintage Car">
+                    <h4>1965 Ford Mustang</h4>
+                    <p class="trending-price">$45,000</p>
+                    <div class="trending-info">
+                        <span><i class="bi bi-eye"></i> 5,123 views</span>
+                        <span><i class="bi bi-heart"></i> 89 bids</span>
+                    </div>
+                </div>
+                <div class="trending-item">
+                    <span class="trending-badge">ENDING SOON</span>
+                    <img src="https://i.pinimg.com/1200x/1e/2e/f0/1e2ef0f44e7f254b2fc82e20304e1049.jpg" alt="Luxury Watch">
+                    <h4>Patek Philippe Watch</h4>
+                    <p class="trending-price">$28,900</p>
+                    <div class="trending-info">
+                        <span><i class="bi bi-clock"></i> 2 hours left</span>
+                        <span><i class="bi bi-heart"></i> 234 bids</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Auctions -->
+    <section class="section">
+        <div class="container">
+            <h2 class="fade-in">Featured Auctions</h2>
+            <div class="featured-auctions">
+                <div class="auction-card fade-in">
+                    <img src="https://i.pinimg.com/736x/9d/fe/d5/9dfed5dec32968d3242f3c0d29dddbc7.jpg" alt="Vintage Watch">
+                    <div class="auction-card-content">
+                        <h3>Vintage Rolex Watch</h3>
+                        <p>Classic timepiece from the 1960s in excellent condition</p>
+                        <div class="auction-price">$2,450</div>
+                        <div class="auction-meta">
+                            <span><i class="bi bi-geo-alt"></i> New York</span>
+                            <span><i class="bi bi-shield-check"></i> Verified</span>
+                        </div>
+                        <div class="auction-timer" id="timer1" data-countdown="2026-02-20T23:59:59">
+                            Loading...
+                        </div>
+                        <button class="bid-button" onclick="placeBid('auction1')">Place Bid</button>
+                    </div>
+                </div>
+
+                <div class="auction-card fade-in">
+                    <img src="https://i.pinimg.com/736x/e0/bc/0d/e0bc0d5f2c9d140047cb3c262f434efe.jpg" alt="Modern Art">
+                    <div class="auction-card-content">
+                        <h3>Abstract Modern Art</h3>
+                        <p>Original painting by emerging artist</p>
+                        <div class="auction-price">$1,200</div>
+                        <div class="auction-meta">
+                            <span><i class="bi bi-geo-alt"></i> Los Angeles</span>
+                            <span><i class="bi bi-shield-check"></i> Verified</span>
+                        </div>
+                        <div class="auction-timer" id="timer2" data-countdown="2026-02-18T18:00:00">
+                            Loading...
+                        </div>
+                        <button class="bid-button" onclick="placeBid('auction2')">Place Bid</button>
+                    </div>
+                </div>
+
+                <div class="auction-card fade-in">
+                    <img src="https://i.pinimg.com/1200x/35/8e/e4/358ee466e4493331d92c769958bd60ea.jpg" alt="Antique Furniture">
+                    <div class="auction-card-content">
+                        <h3>Victorian Dining Table</h3>
+                        <p>Handcrafted solid wood dining set for 8 people</p>
+                        <div class="auction-price">$3,800</div>
+                        <div class="auction-meta">
+                            <span><i class="bi bi-geo-alt"></i> Boston</span>
+                            <span><i class="bi bi-shield-check"></i> Verified</span>
+                        </div>
+                        <div class="auction-timer" id="timer3" data-countdown="2026-02-25T12:00:00">
+                            Loading...
+                        </div>
+                        <button class="bid-button" onclick="placeBid('auction3')">Place Bid</button>
+                    </div>
+                </div>
+
+                <div class="auction-card fade-in">
+                    <img src="https://i.pinimg.com/736x/d8/aa/b7/d8aab736e426ca0ca3286d3912be4474.jpg" alt="Luxury Jewelry">
+                    <div class="auction-card-content">
+                        <h3>Diamond Necklace</h3>
+                        <p>18k gold with 2.5 carat diamond</p>
+                        <div class="auction-price">$8,900</div>
+                        <div class="auction-meta">
+                            <span><i class="bi bi-geo-alt"></i> Miami</span>
+                            <span><i class="bi bi-shield-check"></i> Verified</span>
+                        </div>
+                        <div class="auction-timer" id="timer4" data-countdown="2026-02-22T15:00:00">
+                            Loading...
+                        </div>
+                        <button class="bid-button" onclick="placeBid('auction4')">Place Bid</button>
+                    </div>
+                </div>
+
+                <div class="auction-card fade-in">
+                    <img src="https://i.pinimg.com/1200x/39/33/d6/3933d6c95c26c5992d8ad19168eaff10.jpg" alt="Classic Car">
+                    <div class="auction-card-content">
+                        <h3>Classic Porsche 911</h3>
+                        <p>1978 model in pristine condition</p>
+                        <div class="auction-price">$125,000</div>
+                        <div class="auction-meta">
+                            <span><i class="bi bi-geo-alt"></i> San Francisco</span>
+                            <span><i class="bi bi-shield-check"></i> Verified</span>
+                        </div>
+                        <div class="auction-timer" id="timer5" data-countdown="2026-02-28T20:00:00">
+                            Loading...
+                        </div>
+                        <button class="bid-button" onclick="placeBid('auction5')">Place Bid</button>
+                    </div>
+                </div>
+
+                <div class="auction-card fade-in">
+                    <img src="https://i.pinimg.com/1200x/7e/8f/30/7e8f30f43ca1f1d7a41c522a6a4ab3ad.jpg" alt="Rare Book">
+                    <div class="auction-card-content">
+                        <h3>First Edition Book</h3>
+                        <p>Rare literary classic from 1920</p>
+                        <div class="auction-price">$4,200</div>
+                        <div class="auction-meta">
+                            <span><i class="bi bi-geo-alt"></i> Chicago</span>
+                            <span><i class="bi bi-shield-check"></i> Verified</span>
+                        </div>
+                        <div class="auction-timer" id="timer6" data-countdown="2026-02-19T10:00:00">
+                            Loading...
+                        </div>
+                        <button class="bid-button" onclick="placeBid('auction6')">Place Bid</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step fade-in">
+                    <div class="step-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h3>1. Find Items</h3>
+                    <p>Browse through thousands of auctions or search for specific items you're interested in.</p>
+                </div>
+
+                <div class="step fade-in">
+                    <div class="step-icon">
+                        <i class="bi bi-gavel"></i>
+                    </div>
+                    <h3>2. Place Bids</h3>
+                    <p>Compete with other bidders by placing competitive bids on your favorite items.</p>
+                </div>
+
+                <div class="step fade-in">
+                    <div class="step-icon">
+                        <i class="bi bi-trophy"></i>
+                    </div>
+                    <h3>3. Win & Pay</h3>
+                    <p>If you're the highest bidder when the auction ends, you win and can complete your purchase.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Categories -->
+    <section class="section">
+        <div class="container">
+            <h2>Top Categories</h2>
+            <div class="categories">
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="bi bi-gem"></i>
+                    </div>
+                    <h3>Jewelry</h3>
+                    <p>Luxury watches, diamonds, and fine jewelry</p>
+                </div>
+
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="bi bi-palette"></i>
+                    </div>
+                    <h3>Art</h3>
+                    <p>Paintings, sculptures, and collectibles</p>
+                </div>
+
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="bi bi-house"></i>
+                    </div>
+                    <h3>Furniture</h3>
+                    <p>Antique and modern furniture pieces</p>
+                </div>
+
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="bi bi-car-front"></i>
+                    </div>
+                    <h3>Vehicles</h3>
+                    <p>Cars, motorcycles, and automotive parts</p>
+                </div>
+
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                    <h3>Electronics</h3>
+                    <p>Gadgets, computers, and tech accessories</p>
+                </div>
+
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="bi bi-book"></i>
+                    </div>
+                    <h3>Books</h3>
+                    <p>Rare books, manuscripts, and literature</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+        <div class="container">
+            <h2>Why Choose AuctionHub</h2>
+            <div class="featured-auctions">
+                <div class="card fade-in">
+                    <h3><i class="bi bi-shield-check text-primary"></i> Secure Platform</h3>
+                    <p>Our platform uses advanced security measures to protect your transactions and personal information.</p>
+                </div>
+
+                <div class="card fade-in">
+                    <h3><i class="bi bi-people text-primary"></i> Trusted Vendors</h3>
+                    <p>All vendors are verified and rated by our community to ensure quality and reliability.</p>
+                </div>
+
+                <div class="card fade-in">
+                    <h3><i class="bi bi-headset text-primary"></i> 24/7 Support</h3>
+                    <p>Our customer support team is always available to help you with any questions or issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <h2>What Our Users Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial fade-in">
+                    <div class="testimonial-stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p>"AuctionHub made it so easy to find rare collectibles. I've already won 3 amazing items!"</p>
+                    <h5>- Sarah Johnson</h5>
+                </div>
+
+                <div class="testimonial fade-in">
+                    <div class="testimonial-stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p>"As a vendor, I love how simple it is to list items and manage my auctions. Great platform!"</p>
+                    <h5>- Michael Chen</h5>
+                </div>
+
+                <div class="testimonial fade-in">
+                    <div class="testimonial-stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p>"The customer service is outstanding, and the bidding process is smooth and transparent."</p>
+                    <h5>- Emily Rodriguez</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Bidding?</h2>
+            <p>Join thousands of satisfied users and discover amazing deals today!</p>
+            <a href="register.html" class="btn">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand -->
+                <div class="col-md-3">
+                    <h5>AuctionHub</h5>
+                    <p>Multi-vendor auction marketplace platform.</p>
+                </div>
+
+                <!-- Company -->
+                <div class="col-md-3">
+                    <h6>Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About</a></li>
+                        <li><a href="services.html" class="text-white">Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="col-md-3">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="text-white">Contact</a></li>
+                        <li><a href="pricing.html" class="text-white">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-md-3">
+                    <h6>Newsletter</h6>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Email">
+                        <button class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr>
+            <p class="text-center">© 2026 AuctionHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

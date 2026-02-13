@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register as a Vendor on AuctionHub - Start selling your items">
+    <meta name="keywords" content="vendor registration, sell, auction, marketplace">
+    <meta name="author" content="AuctionHub">
+    <title>Vendor Registration - AuctionHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Common Header -->
+    <header class="shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold" href="index.html">
+                    Auction<span class="text-primary">Hub</span>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+
+                    <a href="login.html" class="btn btn-primary ms-3">Login</a>
+                    <a href="register.html" class="btn btn-primary ms-2">Signup</a>
+
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="btn btn-outline-secondary ms-3">
+                        <i class="bi bi-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Vendor Registration Section -->
+    <section class="section" style="margin-top: 100px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card">
+                        <h2 class="text-center mb-4">Become a Vendor</h2>
+                        <p class="text-center mb-4">Join thousands of sellers on AuctionHub and reach millions of buyers</p>
+                        
+                        <form id="vendorRegistrationForm">
+                            <!-- Business Information -->
+                            <h4 class="mb-3">Business Information</h4>
+                            
+                            <div class="form-group">
+                                <label>Business Name</label>
+                                <input type="text" class="form-control" id="businessName" required placeholder="Enter your business name">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Business Type</label>
+                                <select class="form-control" id="businessType" required>
+                                    <option value="">Select business type</option>
+                                    <option value="individual">Individual Seller</option>
+                                    <option value="sole-proprietor">Sole Proprietorship</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="llc">LLC</option>
+                                    <option value="corporation">Corporation</option>
+                                    <option value="nonprofit">Non-Profit</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Business Description</label>
+                                <textarea class="form-control" id="businessDescription" rows="3" required placeholder="Describe your business and what you sell"></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Website (Optional)</label>
+                                        <input type="url" class="form-control" id="website" placeholder="https://yourwebsite.com">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Business Phone</label>
+                                        <input type="tel" class="form-control" id="businessPhone" required placeholder="Business phone number">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Categories -->
+                            <div class="form-group">
+                                <label>Primary Categories You Sell In</label>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" value="jewelry"> Jewelry</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" value="art"> Art</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" value="furniture"> Furniture</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" value="electronics"> Electronics</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" value="vehicles"> Vehicles</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" value="books"> Books</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" value="clothing"> Clothing</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" value="sports"> Sports</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" value="toys"> Toys & Games</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Person -->
+                            <h4 class="mb-3 mt-4">Contact Person</h4>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" class="form-control" id="contactFirstName" required placeholder="First name">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" class="form-control" id="contactLastName" required placeholder="Last name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" class="form-control" id="contactEmail" required placeholder="Contact email">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" class="form-control" id="contactPhone" required placeholder="Contact phone number">
+                            </div>
+
+                            <!-- Business Address -->
+                            <h4 class="mb-3 mt-4">Business Address</h4>
+                            
+                            <div class="form-group">
+                                <label>Street Address</label>
+                                <input type="text" class="form-control" id="streetAddress" required placeholder="Street address">
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>City</label>
+                                        <input type="text" class="form-control" id="city" required placeholder="City">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>State/Province</label>
+                                        <input type="text" class="form-control" id="state" required placeholder="State or province">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Postal Code</label>
+                                        <input type="text" class="form-control" id="postalCode" required placeholder="Postal code">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Country</label>
+                                        <select class="form-control" id="country" required>
+                                            <option value="">Select country</option>
+                                            <option value="US">United States</option>
+                                            <option value="UK">United Kingdom</option>
+                                            <option value="CA">Canada</option>
+                                            <option value="AU">Australia</option>
+                                            <option value="DE">Germany</option>
+                                            <option value="FR">France</option>
+                                            <option value="JP">Japan</option>
+                                            <option value="CN">China</option>
+                                            <option value="IN">India</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tax Information -->
+                            <h4 class="mb-3 mt-4">Tax Information</h4>
+                            
+                            <div class="form-group">
+                                <label>Tax Identification Number</label>
+                                <input type="text" class="form-control" id="taxId" required placeholder="Tax ID or EIN">
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="taxExempt">
+                                    I am tax exempt (please provide documentation)
+                                </label>
+                            </div>
+
+                            <!-- Payment Information -->
+                            <h4 class="mb-3 mt-4">Payment Information</h4>
+                            
+                            <div class="form-group">
+                                <label>Preferred Payment Method</label>
+                                <select class="form-control" id="paymentMethod" required>
+                                    <option value="">Select payment method</option>
+                                    <option value="bank">Bank Transfer</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="stripe">Stripe</option>
+                                    <option value="check">Check</option>
+                                </select>
+                            </div>
+
+                            <!-- Bank Details (shown if bank transfer selected) -->
+                            <div id="bankDetails" style="display: none;">
+                                <div class="form-group">
+                                    <label>Bank Name</label>
+                                    <input type="text" class="form-control" id="bankName" placeholder="Bank name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Account Number</label>
+                                    <input type="text" class="form-control" id="accountNumber" placeholder="Account number">
+                                </div>
+                                <div class="form-group">
+                                    <label>Routing Number</label>
+                                    <input type="text" class="form-control" id="routingNumber" placeholder="Routing number">
+                                </div>
+                            </div>
+
+                            <!-- Terms and Agreements -->
+                            <h4 class="mb-3 mt-4">Terms and Agreements</h4>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="terms" required>
+                                    I agree to the <a href="vendor-terms.html">Vendor Terms and Conditions</a>
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="sellerPolicy" required>
+                                    I have read and agree to the <a href="seller-policy.html">Seller Policy</a>
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="fees" required>
+                                    I understand the seller fees and commission structure
+                                </label>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary w-100">Submit Vendor Application</button>
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <p>Already have a vendor account? <a href="vendor-login.html">Login here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand -->
+                <div class="col-md-3">
+                    <h5>AuctionHub</h5>
+                    <p>Multi-vendor auction marketplace platform.</p>
+                </div>
+
+                <!-- Company -->
+                <div class="col-md-3">
+                    <h6>Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About</a></li>
+                        <li><a href="services.html" class="text-white">Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="col-md-3">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="text-white">Contact</a></li>
+                        <li><a href="pricing.html" class="text-white">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-md-3">
+                    <h6>Newsletter</h6>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Email">
+                        <button class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr>
+            <p class="text-center">© 2026 AuctionHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Show/hide bank details based on payment method
+        document.getElementById('paymentMethod').addEventListener('change', function() {
+            const bankDetails = document.getElementById('bankDetails');
+            if (this.value === 'bank') {
+                bankDetails.style.display = 'block';
+            } else {
+                bankDetails.style.display = 'none';
+            }
+        });
+
+        // Vendor registration form validation
+        document.getElementById('vendorRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if at least one category is selected
+            const categories = document.querySelectorAll('input[type="checkbox"][value]:checked');
+            if (categories.length === 0) {
+                showNotification('Please select at least one category you sell in', 'error');
+                return;
+            }
+            
+            // Validate required fields
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('error');
+                    isValid = false;
+                } else {
+                    field.classList.remove('error');
+                }
+            });
+            
+            if (!isValid) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Simulate vendor registration
+            showNotification('Vendor application submitted successfully! We will review your application within 2-3 business days.', 'success');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 3000);
+        });
+
+        // Add input validation
+        document.querySelectorAll('input[required], textarea[required], select[required]').forEach(field => {
+            field.addEventListener('blur', function() {
+                if (!this.value.trim()) {
+                    this.classList.add('error');
+                } else {
+                    this.classList.remove('error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

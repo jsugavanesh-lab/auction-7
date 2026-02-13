@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AuctionHub User Profile - Manage your account and auctions">
+    <meta name="keywords" content="profile, account, auction, bidding, marketplace">
+    <meta name="author" content="AuctionHub">
+    <title>My Profile - AuctionHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Common Header -->
+    <header class="shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold" href="index.html">
+                    Auction<span class="text-primary">Hub</span>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+
+                    <div class="dropdown ms-3">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> My Account
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+                            <li><a class="dropdown-item" href="my-auctions.html">My Auctions</a></li>
+                            <li><a class="dropdown-item" href="bid-history.html">Bid History</a></li>
+                            <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="btn btn-outline-secondary ms-3">
+                        <i class="bi bi-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="section" style="margin-top: 100px;">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar Navigation -->
+                <div class="col-md-3">
+                    <div class="card">
+                        <div class="text-center mb-4">
+                            <div style="width: 100px; height: 100px; background: var(--primary); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-person-fill" style="font-size: 3rem; color: white;"></i>
+                            </div>
+                            <h4 class="mt-3">John Doe</h4>
+                            <p class="text-muted">Member since 2024</p>
+                        </div>
+
+                        <nav class="nav flex-column">
+                            <a class="nav-link active" href="#profile-info">
+                                <i class="bi bi-person"></i> Profile Information
+                            </a>
+                            <a class="nav-link" href="#my-bids">
+                                <i class="bi bi-gavel"></i> My Bids
+                            </a>
+                            <a class="nav-link" href="#won-auctions">
+                                <i class="bi bi-trophy"></i> Won Auctions
+                            </a>
+                            <a class="nav-link" href="#favorites">
+                                <i class="bi bi-heart"></i> Favorites
+                            </a>
+                            <a class="nav-link" href="#payment-methods">
+                                <i class="bi bi-credit-card"></i> Payment Methods
+                            </a>
+                            <a class="nav-link" href="#notifications">
+                                <i class="bi bi-bell"></i> Notifications
+                            </a>
+                            <a class="nav-link" href="#security">
+                                <i class="bi bi-shield-check"></i> Security
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-md-9">
+                    <!-- Profile Information -->
+                    <div id="profile-info" class="card mb-4">
+                        <h3>Profile Information</h3>
+                        
+                        <!-- Profile Header -->
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <img src="https://via.placeholder.com/120x120/0d6efd/ffffff?text=JD" alt="Profile" class="avatar-img">
+                                <button class="avatar-change-btn" onclick="changeAvatar()">
+                                    <i class="bi bi-camera"></i>
+                                </button>
+                            </div>
+                            <div class="profile-summary">
+                                <h4>John Doe</h4>
+                                <p class="profile-bio">Passionate collector of vintage items and modern art. Always looking for unique pieces to add to my collection.</p>
+                                <div class="profile-stats">
+                                    <div class="profile-stat">
+                                        <span class="stat-number">47</span>
+                                        <span class="stat-label">Total Bids</span>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <span class="stat-number">12</span>
+                                        <span class="stat-label">Won Auctions</span>
+                                    </div>
+                                    <div class="profile-stat">
+                                        <span class="stat-number">89</span>
+                                        <span class="stat-label">Favorites</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" class="form-control" id="firstName" value="John">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" value="Doe">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" class="form-control" id="email" value="john.doe@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" value="+1 (555) 123-4567">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <textarea class="form-control" id="bio" rows="3" placeholder="Tell us about yourself...">Passionate collector of vintage items and modern art. Always looking for unique pieces to add to my collection.</textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" class="form-control" id="location" value="New York, USA">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Website (Optional)</label>
+                                <input type="url" class="form-control" id="website" placeholder="https://yourwebsite.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Social Links</label>
+                                <div class="social-links">
+                                    <input type="text" class="form-control" placeholder="Twitter URL">
+                                    <input type="text" class="form-control" placeholder="LinkedIn URL">
+                                    <input type="text" class="form-control" placeholder="Instagram URL">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <!-- My Bids -->
+                    <div id="my-bids" class="card mb-4">
+                        <h3>Active Bids</h3>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Current Bid</th>
+                                        <th>Your Bid</th>
+                                        <th>Time Left</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center;">
+                                                <img src="https://via.placeholder.com/50x50/0d6efd/ffffff?text=Watch" alt="Watch" style="width: 50px; height: 50px; margin-right: 10px; border-radius: 5px;">
+                                                <div>
+                                                    <strong>Vintage Rolex</strong><br>
+                                                    <small>Auction #1234</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>$2,450</td>
+                                        <td>$2,300</td>
+                                        <td><span class="countdown" id="bid-timer-1">2d 14h 23m</span></td>
+                                        <td><span class="badge bg-warning">Outbid</span></td>
+                                        <td><button class="btn btn-sm btn-primary">Increase Bid</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; align-items: center;">
+                                                <img src="https://via.placeholder.com/50x50/0d6efd/ffffff?text=Art" alt="Art" style="width: 50px; height: 50px; margin-right: 10px; border-radius: 5px;">
+                                                <div>
+                                                    <strong>Abstract Painting</strong><br>
+                                                    <small>Auction #1235</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>$1,200</td>
+                                        <td>$1,200</td>
+                                        <td><span class="countdown" id="bid-timer-2">5d 8h 45m</span></td>
+                                        <td><span class="badge bg-success">Winning</span></td>
+                                        <td><button class="btn btn-sm btn-secondary">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Won Auctions -->
+                    <div id="won-auctions" class="card mb-4">
+                        <h3>Won Auctions</h3>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/200x150/0d6efd/ffffff?text=Antique" alt="Antique" style="width: 100%; height: 150px; object-fit: cover;">
+                                    <div class="p-3">
+                                        <h5>Antique Vase</h5>
+                                        <p class="text-primary"><strong>$850</strong></p>
+                                        <p>Won on Feb 10, 2026</p>
+                                        <button class="btn btn-primary w-100">Pay Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/200x150/0d6efd/ffffff?text=Book" alt="Book" style="width: 100%; height: 150px; object-fit: cover;">
+                                    <div class="p-3">
+                                        <h5>Rare Book Collection</h5>
+                                        <p class="text-primary"><strong>$1,200</strong></p>
+                                        <p>Won on Feb 5, 2026</p>
+                                        <button class="btn btn-success w-100">Paid</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/200x150/0d6efd/ffffff?text=Jewelry" alt="Jewelry" style="width: 100%; height: 150px; object-fit: cover;">
+                                    <div class="p-3">
+                                        <h5>Diamond Necklace</h5>
+                                        <p class="text-primary"><strong>$3,500</strong></p>
+                                        <p>Won on Jan 28, 2026</p>
+                                        <button class="btn btn-success w-100">Shipped</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorites -->
+                    <div id="favorites" class="card mb-4">
+                        <h3>Favorite Auctions</h3>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/200x150/0d6efd/ffffff?text=Car" alt="Car" style="width: 100%; height: 120px; object-fit: cover;">
+                                    <div class="p-2">
+                                        <h6>Vintage Car</h6>
+                                        <p class="text-primary mb-1">$15,000</p>
+                                        <small>Ends in 3 days</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/200x150/0d6efd/ffffff?text=Camera" alt="Camera" style="width: 100%; height: 120px; object-fit: cover;">
+                                    <div class="p-2">
+                                        <h6>Classic Camera</h6>
+                                        <p class="text-primary mb-1">$450</p>
+                                        <small>Ends in 1 day</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/200x150/0d6efd/ffffff?text=Coin" alt="Coin" style="width: 100%; height: 120px; object-fit: cover;">
+                                    <div class="p-2">
+                                        <h6>Rare Coin Set</h6>
+                                        <p class="text-primary mb-1">$2,800</p>
+                                        <small>Ends in 5 days</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <img src="https://via.placeholder.com/200x150/0d6efd/ffffff?text=Watch" alt="Watch" style="width: 100%; height: 120px; object-fit: cover;">
+                                    <div class="p-2">
+                                        <h6>Luxury Watch</h6>
+                                        <p class="text-primary mb-1">$8,900</p>
+                                        <small>Ends in 2 days</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand -->
+                <div class="col-md-3">
+                    <h5>AuctionHub</h5>
+                    <p>Multi-vendor auction marketplace platform.</p>
+                </div>
+
+                <!-- Company -->
+                <div class="col-md-3">
+                    <h6>Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About</a></li>
+                        <li><a href="services.html" class="text-white">Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="col-md-3">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="text-white">Contact</a></li>
+                        <li><a href="pricing.html" class="text-white">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-md-3">
+                    <h6>Newsletter</h6>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Email">
+                        <button class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr>
+            <p class="text-center">© 2026 AuctionHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Profile form submission
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Profile updated successfully!', 'success');
+        });
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('rememberUser');
+                showNotification('Logging out...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Initialize countdown timers for bids
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate countdown timers for active bids
+            const bidTimers = [
+                { id: 'bid-timer-1', endTime: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).getTime() },
+                { id: 'bid-timer-2', endTime: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).getTime() }
+            ];
+
+            bidTimers.forEach(timer => {
+                startCountdown(timer.id, timer.endTime);
+            });
+        });
+
+        // Navigation active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

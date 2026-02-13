@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AuctionHub Blog - Tips, news, and insights for auction enthusiasts">
+    <meta name="keywords" content="blog, auction tips, collecting, marketplace news">
+    <meta name="author" content="AuctionHub">
+    <title>Blog - AuctionHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Common Header -->
+    <header class="shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold" href="index.html">
+                    Auction<span class="text-primary">Hub</span>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                        <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+
+                    <a href="login.html" class="btn btn-primary ms-3">Login</a>
+                    <a href="register.html" class="btn btn-primary ms-2">Signup</a>
+
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="btn btn-outline-secondary ms-3">
+                        <i class="bi bi-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="navbar-brand fw-bold">
+                Auction<span class="text-primary">Hub</span>
+            </div>
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link active">Blog</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-buttons">
+                <a href="login.html" class="btn btn-primary">Login</a>
+                <a href="register.html" class="btn btn-primary">Signup</a>
+                <button id="mobileThemeToggle" class="btn btn-outline-secondary">
+                    <i class="bi bi-moon"></i> Dark Mode
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Blog Section -->
+    <section class="section" style="margin-top: 100px;">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="blog-hero text-center mb-5">
+                <h1 class="fade-in">AuctionHub Blog</h1>
+                <p class="lead fade-in">Tips, insights, and stories from the world of auctions</p>
+            </div>
+
+            <!-- Featured Post -->
+            <div class="featured-post mb-5">
+                <div class="card">
+                    <div class="row g-0">
+                        <div class="col-md-6">
+                            <img src="https://i.pinimg.com/736x/fc/bf/c8/fcbfc87071c168fbbd2494bf54e2a736.jpg" alt="Featured Article" class="img-fluid rounded-start h-100">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card-body">
+                                <span class="badge bg-primary">Featured</span>
+                                <h2>The Ultimate Guide to Vintage Watch Collecting</h2>
+                                <p class="text-muted mb-2">By Sarah Johnson • March 15, 2024 • 8 min read</p>
+                                <p>Discover the fascinating world of vintage timepieces and learn how to build a valuable collection that stands the test of time.</p>
+                                <a href="#" class="btn btn-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Filter -->
+            <div class="blog-categories mb-4">
+                <div class="d-flex justify-content-center flex-wrap gap-2">
+                    <button class="btn btn-outline-primary active" onclick="filterCategory('all')">All Posts</button>
+                    <button class="btn btn-outline-secondary" onclick="filterCategory('tips')">Tips & Tricks</button>
+                    <button class="btn btn-outline-secondary" onclick="filterCategory('news')">Industry News</button>
+                    <button class="btn btn-outline-secondary" onclick="filterCategory('guides')">Buying Guides</button>
+                    <button class="btn btn-outline-secondary" onclick="filterCategory('stories')">Success Stories</button>
+                </div>
+            </div>
+
+            <!-- Blog Posts Grid -->
+            <div class="blog-posts-grid">
+                <div class="row">
+                    <!-- Post 1 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="blog-post-card">
+                            <img src="https://i.pinimg.com/1200x/b4/b3/1c/b4b31c9eab0a6175b592fa34940914e9.jpg" alt="Blog Post" class="card-img-top">
+                            <div class="card-body">
+                                <span class="badge bg-info">Tips & Tricks</span>
+                                <h5>5 Common Mistakes New Auction Bidders Make</h5>
+                                <p class="text-muted">March 12, 2024 • 5 min read</p>
+                                <p>Learn from the mistakes of others and become a smarter bidder from day one.</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 2 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="blog-post-card">
+                            <img src="https://i.pinimg.com/1200x/b0/9a/d0/b09ad0203be2155b045d541b84d8417c.jpg" alt="Blog Post" class="card-img-top">
+                            <div class="card-body">
+                                <span class="badge bg-warning">Industry News</span>
+                                <h5>Auction Market Trends Q1 2024 Report</h5>
+                                <p class="text-muted">March 10, 2024 • 7 min read</p>
+                                <p>Comprehensive analysis of auction market performance and emerging trends in the first quarter.</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 3 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="blog-post-card">
+                            <img src="https://i.pinimg.com/1200x/08/6f/d5/086fd5aa218373d818e9db6222262729.jpg" alt="Blog Post" class="card-img-top">
+                            <div class="card-body">
+                                <span class="badge bg-success">Buying Guide</span>
+                                <h5>How to Spot Fake Luxury Items</h5>
+                                <p class="text-muted">March 8, 2024 • 10 min read</p>
+                                <p>Essential knowledge for collectors to identify counterfeit items and protect their investments.</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 4 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="blog-post-card">
+                            <img src="https://i.pinimg.com/1200x/31/a2/36/31a2369770c01666b00807011c44fad2.jpg" alt="Blog Post" class="card-img-top">
+                            <div class="card-body">
+                                <span class="badge bg-secondary">Success Story</span>
+                                <h5>From Hobby to Business: One Seller's Journey</h5>
+                                <p class="text-muted">March 5, 2024 • 6 min read</p>
+                                <p>How Michael turned his passion for vintage cameras into a thriving online business.</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 5 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="blog-post-card">
+                            <img src="https://i.pinimg.com/1200x/ec/a7/81/eca781653f92dab391f060ff11f27fcc.jpg" alt="Blog Post" class="card-img-top">
+                            <div class="card-body">
+                                <span class="badge bg-info">Tips & Tricks</span>
+                                <h5>The Art of Sniping Auctions</h5>
+                                <p class="text-muted">March 1, 2024 • 8 min read</p>
+                                <p>Master the controversial but effective technique of last-second bidding to win more auctions.</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 6 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="blog-post-card">
+                            <img src="https://i.pinimg.com/1200x/43/d0/41/43d041d1d1904415cf2afc4ea6efe714.jpg" alt="Blog Post" class="card-img-top">
+                            <div class="card-body">
+                                <span class="badge bg-warning">Industry News</span>
+                                <h5>New Features: Enhanced Mobile Experience</h5>
+                                <p class="text-muted">February 28, 2024 • 4 min read</p>
+                                <p>Discover the latest updates to our mobile app designed to enhance your auction experience.</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 7 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="blog-post-card">
+                            <img src="https://i.pinimg.com/736x/20/e2/7e/20e27ec4368e0365fb0e2fe8b22db930.jpg" alt="Blog Post" class="card-img-top">
+                            <div class="card-body">
+                                <span class="badge bg-success">Buying Guide</span>
+                                <h5>Understanding Reserve Prices</h5>
+                                <p class="text-muted">February 25, 2024 • 6 min read</p>
+                                <p>Learn how reserve prices work and when to use them to protect your investments.</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 8 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="blog-post-card">
+                            <img src="https://i.pinimg.com/736x/7f/54/65/7f546535ce09d25dc46bf854c36e5636.jpg" alt="Blog Post" class="card-img-top">
+                            <div class="card-body">
+                                <span class="badge bg-secondary">Success Story</span>
+                                <h5>$50,000 Watch: The Story of a Record Sale</h5>
+                                <p class="text-muted">February 20, 2024 • 5 min read</p>
+                                <p>The incredible story behind the highest-priced watch ever sold on AuctionHub.</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post 9 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="blog-post-card">
+                            <img src="https://i.pinimg.com/736x/7a/c5/73/7ac573a89286bf43685664fb6d55662b.jpg" alt="Blog Post" class="card-img-top">
+                            <div class="card-body">
+                                <span class="badge bg-info">Tips & Tricks</span>
+                                <h5>Building Your Auction Reputation</h5>
+                                <p class="text-muted">February 15, 2024 • 7 min read</p>
+                                <p>How to establish trust and credibility as a new seller in the auction marketplace.</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-4">
+                <button class="btn btn-primary btn-lg" onclick="loadMorePosts()">Load More Articles</button>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <div class="newsletter-section mt-5">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h3>Stay Updated</h3>
+                        <p>Get the latest auction tips, market insights, and platform news delivered to your inbox.</p>
+                        <form class="newsletter-form mt-4">
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Enter your email address" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                                </div>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input type="checkbox" id="weeklyTips">
+                                <label for="weeklyTips">Send me weekly auction tips and insights</label>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand -->
+                <div class="col-md-3">
+                    <h5>AuctionHub</h5>
+                    <p>Multi-vendor auction marketplace platform.</p>
+                </div>
+
+                <!-- Company -->
+                <div class="col-md-3">
+                    <h6>Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About</a></li>
+                        <li><a href="services.html" class="text-white">Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="col-md-3">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="text-white">Contact</a></li>
+                        <li><a href="pricing.html" class="text-white">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-md-3">
+                    <h6>Newsletter</h6>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Email">
+                        <button class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr>
+            <p class="text-center">© 2026 AuctionHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

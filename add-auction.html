@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add new auction on AuctionHub - List your items for sale">
+    <meta name="keywords" content="add auction, list item, sell, marketplace">
+    <meta name="author" content="AuctionHub">
+    <title>Add Auction - AuctionHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- Common Header -->
+    <header class="shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container">
+                
+                <!-- Logo -->
+                <a class="navbar-brand fw-bold" href="index.html">
+                    Auction<span class="text-primary">Hub</span>
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                        <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+
+                    <div class="dropdown ms-3">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-shop"></i> Vendor Account
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="vendor-dashboard.html">Dashboard</a></li>
+                            <li><a class="dropdown-item active" href="add-auction.html">Add Auction</a></li>
+                            <li><a class="dropdown-item" href="my-listings.html">My Listings</a></li>
+                            <li><a class="dropdown-item" href="vendor-earnings.html">Earnings</a></li>
+                            <li><a class="dropdown-item" href="vendor-orders.html">Orders</a></li>
+                            <li><a class="dropdown-item" href="vendor-settings.html">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="btn btn-outline-secondary ms-3">
+                        <i class="bi bi-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Add Auction Section -->
+    <section class="section" style="margin-top: 100px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="card">
+                        <h2 class="text-center mb-4">Create New Auction</h2>
+                        
+                        <form id="addAuctionForm">
+                            <!-- Basic Information -->
+                            <h4 class="mb-3">Basic Information</h4>
+                            
+                            <div class="form-group">
+                                <label>Auction Title *</label>
+                                <input type="text" class="form-control" id="auctionTitle" required placeholder="Enter a descriptive title for your item">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Category *</label>
+                                <select class="form-control" id="category" required onchange="updateSubcategories()">
+                                    <option value="">Select a category</option>
+                                    <option value="jewelry">Jewelry & Watches</option>
+                                    <option value="art">Art & Collectibles</option>
+                                    <option value="furniture">Furniture</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="vehicles">Vehicles</option>
+                                    <option value="books">Books & Media</option>
+                                    <option value="clothing">Clothing & Accessories</option>
+                                    <option value="sports">Sports & Outdoors</option>
+                                    <option value="toys">Toys & Games</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Subcategory</label>
+                                <select class="form-control" id="subcategory">
+                                    <option value="">Select subcategory</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Condition *</label>
+                                <select class="form-control" id="condition" required>
+                                    <option value="">Select condition</option>
+                                    <option value="new">New</option>
+                                    <option value="like-new">Like New</option>
+                                    <option value="excellent">Excellent</option>
+                                    <option value="good">Good</option>
+                                    <option value="fair">Fair</option>
+                                    <option value="poor">Poor</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Description *</label>
+                                <textarea class="form-control" id="description" rows="6" required placeholder="Provide a detailed description of your item. Include information about its history, condition, dimensions, materials, and any other relevant details."></textarea>
+                                <small class="text-muted">Minimum 50 characters</small>
+                            </div>
+
+                            <!-- Images -->
+                            <h4 class="mb-3 mt-4">Images</h4>
+                            
+                            <div class="form-group">
+                                <label>Product Images *</label>
+                                <div class="border-dashed p-4 text-center" id="imageUploadArea">
+                                    <i class="bi bi-cloud-upload" style="font-size: 3rem; color: var(--primary);"></i>
+                                    <p class="mt-2">Drag and drop images here or click to browse</p>
+                                    <input type="file" id="imageUpload" multiple accept="image/*" style="display: none;">
+                                    <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('imageUpload').click()">Choose Images</button>
+                                </div>
+                                <small class="text-muted">Upload up to 10 images. First image will be the cover photo. Maximum file size: 5MB per image.</small>
+                            </div>
+
+                            <div id="imagePreview" class="row mt-3"></div>
+
+                            <!-- Pricing -->
+                            <h4 class="mb-3 mt-4">Pricing</h4>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Starting Bid *</label>
+                                        <input type="number" class="form-control" id="startingBid" required min="0" step="0.01" placeholder="0.00">
+                                        <small class="text-muted">Minimum amount to start the auction</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Reserve Price (Optional)</label>
+                                        <input type="number" class="form-control" id="reservePrice" min="0" step="0.01" placeholder="0.00">
+                                        <small class="text-muted">Minimum price you're willing to accept</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Buy It Now Price (Optional)</label>
+                                        <input type="number" class="form-control" id="buyNowPrice" min="0" step="0.01" placeholder="0.00">
+                                        <small class="text-muted">Price for immediate purchase</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bid Increment *</label>
+                                <select class="form-control" id="bidIncrement" required>
+                                    <option value="1.00">$1.00</option>
+                                    <option value="2.50">$2.50</option>
+                                    <option value="5.00">$5.00</option>
+                                    <option value="10.00">$10.00</option>
+                                    <option value="25.00">$25.00</option>
+                                    <option value="50.00">$50.00</option>
+                                    <option value="100.00">$100.00</option>
+                                </select>
+                            </div>
+
+                            <!-- Auction Duration -->
+                            <h4 class="mb-3 mt-4">Auction Duration</h4>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Start Date *</label>
+                                        <input type="datetime-local" class="form-control" id="startDate" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>End Date *</label>
+                                        <input type="datetime-local" class="form-control" id="endDate" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="autoRelist">
+                                    Automatically relist if item doesn't sell
+                                </label>
+                            </div>
+
+                            <!-- Shipping -->
+                            <h4 class="mb-3 mt-4">Shipping</h4>
+                            
+                            <div class="form-group">
+                                <label>Shipping Options *</label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label><input type="checkbox" name="shipping" value="free"> Free Shipping</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label><input type="checkbox" name="shipping" value="standard"> Standard Shipping</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label><input type="checkbox" name="shipping" value="express"> Express Shipping</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label><input type="checkbox" name="shipping" value="international"> International Shipping</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label><input type="checkbox" name="shipping" value="local"> Local Pickup</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Shipping Cost</label>
+                                        <input type="number" class="form-control" id="shippingCost" min="0" step="0.01" placeholder="0.00">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Package Weight (lbs)</label>
+                                        <input type="number" class="form-control" id="weight" min="0" step="0.1" placeholder="0.0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Shipping Dimensions</label>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <input type="number" class="form-control" id="length" placeholder="Length (inches)">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="number" class="form-control" id="width" placeholder="Width (inches)">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="number" class="form-control" id="height" placeholder="Height (inches)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Methods -->
+                            <h4 class="mb-3 mt-4">Accepted Payment Methods</h4>
+                            
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" name="payment" value="paypal" checked> PayPal</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" name="payment" value="stripe" checked> Credit Card (Stripe)</label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label><input type="checkbox" name="payment" value="bank"> Bank Transfer</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Return Policy -->
+                            <h4 class="mb-3 mt-4">Return Policy</h4>
+                            
+                            <div class="form-group">
+                                <label>Return Policy *</label>
+                                <select class="form-control" id="returnPolicy" required>
+                                    <option value="">Select return policy</option>
+                                    <option value="no-returns">No Returns Accepted</option>
+                                    <option value="3-days">3 Days Returns</option>
+                                    <option value="7-days">7 Days Returns</option>
+                                    <option value="14-days">14 Days Returns</option>
+                                    <option value="30-days">30 Days Returns</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Return Instructions</label>
+                                <textarea class="form-control" id="returnInstructions" rows="3" placeholder="Provide instructions for returns, if applicable"></textarea>
+                            </div>
+
+                            <!-- Additional Options -->
+                            <h4 class="mb-3 mt-4">Additional Options</h4>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="featured">
+                                    Feature this auction (Additional fee applies)
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="highlight">
+                                    Highlight this auction (Additional fee applies)
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Private Notes (Not visible to buyers)</label>
+                                <textarea class="form-control" id="privateNotes" rows="2" placeholder="Add any private notes about this auction"></textarea>
+                            </div>
+
+                            <!-- Preview -->
+                            <div class="form-group">
+                                <button type="button" class="btn btn-outline-secondary" onclick="previewAuction()">
+                                    <i class="bi bi-eye"></i> Preview Auction
+                                </button>
+                            </div>
+
+                            <!-- Submit Buttons -->
+                            <div class="d-flex gap-3">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Create Auction
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="saveDraft()">
+                                    <i class="bi bi-save"></i> Save as Draft
+                                </button>
+                                <button type="button" class="btn btn-outline-danger" onclick="cancelForm()">
+                                    <i class="bi bi-x-circle"></i> Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Footer -->
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Brand -->
+                <div class="col-md-3">
+                    <h5>AuctionHub</h5>
+                    <p>Multi-vendor auction marketplace platform.</p>
+                </div>
+
+                <!-- Company -->
+                <div class="col-md-3">
+                    <h6>Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About</a></li>
+                        <li><a href="services.html" class="text-white">Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="col-md-3">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="contact.html" class="text-white">Contact</a></li>
+                        <li><a href="pricing.html" class="text-white">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="col-md-3">
+                    <h6>Newsletter</h6>
+                    <form>
+                        <input type="email" class="form-control mb-2" placeholder="Email">
+                        <button class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr>
+            <p class="text-center">© 2026 AuctionHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Subcategories based on main category
+        const subcategories = {
+            jewelry: ['Rings', 'Necklaces', 'Bracelets', 'Earrings', 'Watches', 'Other'],
+            art: ['Paintings', 'Sculptures', 'Photography', 'Prints', 'Digital Art', 'Other'],
+            furniture: ['Chairs', 'Tables', 'Sofas', 'Beds', 'Cabinets', 'Other'],
+            electronics: ['Computers', 'Phones', 'Tablets', 'Cameras', 'Audio', 'Other'],
+            vehicles: ['Cars', 'Motorcycles', 'Boats', 'Parts & Accessories', 'Other'],
+            books: ['Fiction', 'Non-Fiction', 'Textbooks', 'Comics', 'Magazines', 'Other'],
+            clothing: ['Men\'s', 'Women\'s', 'Kids', 'Shoes', 'Accessories', 'Other'],
+            sports: ['Equipment', 'Apparel', 'Memorabilia', 'Outdoor Gear', 'Other'],
+            toys: ['Action Figures', 'Board Games', 'Educational', 'Collectibles', 'Other'],
+            other: ['Miscellaneous']
+        };
+
+        // Update subcategories when main category changes
+        function updateSubcategories() {
+            const category = document.getElementById('category').value;
+            const subcategorySelect = document.getElementById('subcategory');
+            
+            subcategorySelect.innerHTML = '<option value="">Select subcategory</option>';
+            
+            if (category && subcategories[category]) {
+                subcategories[category].forEach(sub => {
+                    const option = document.createElement('option');
+                    option.value = sub.toLowerCase().replace(/[^a-z0-9]/g, '-');
+                    option.textContent = sub;
+                    subcategorySelect.appendChild(option);
+                });
+            }
+        }
+
+        // Image upload handling
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            const preview = document.getElementById('imagePreview');
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                if (file.size > 5 * 1024 * 1024) {
+                    showNotification('File size must be less than 5MB', 'error');
+                    continue;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-3 mb-3';
+                    col.innerHTML = `
+                        <div class="position-relative">
+                            <img src="${e.target.result}" class="img-fluid rounded" style="width: 100%; height: 150px; object-fit: cover;">
+                            <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1" onclick="removeImage(this)">
+                                <i class="bi bi-x"></i>
+                            </button>
+                        </div>
+                    `;
+                    preview.appendChild(col);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Remove image
+        function removeImage(button) {
+            button.closest('.col-md-3').remove();
+        }
+
+        // Form validation and submission
+        document.getElementById('addAuctionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate required fields
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('error');
+                    isValid = false;
+                } else {
+                    field.classList.remove('error');
+                }
+            });
+            
+            // Check if at least one image is uploaded
+            const imagePreview = document.getElementById('imagePreview');
+            if (imagePreview.children.length === 0) {
+                showNotification('Please upload at least one image', 'error');
+                isValid = false;
+            }
+            
+            // Check description length
+            const description = document.getElementById('description').value;
+            if (description.length < 50) {
+                showNotification('Description must be at least 50 characters', 'error');
+                isValid = false;
+            }
+            
+            // Check shipping options
+            const shippingOptions = document.querySelectorAll('input[name="shipping"]:checked');
+            if (shippingOptions.length === 0) {
+                showNotification('Please select at least one shipping option', 'error');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                showNotification('Please fill in all required fields correctly', 'error');
+                return;
+            }
+            
+            // Simulate auction creation
+            showNotification('Creating auction...', 'info');
+            
+            setTimeout(() => {
+                showNotification('Auction created successfully!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'vendor-dashboard.html';
+                }, 2000);
+            }, 2000);
+        });
+
+        // Preview auction
+        function previewAuction() {
+            const formData = {
+                title: document.getElementById('auctionTitle').value,
+                description: document.getElementById('description').value,
+                startingBid: document.getElementById('startingBid').value,
+                category: document.getElementById('category').value
+            };
+            
+            if (!formData.title || !formData.description || !formData.startingBid) {
+                showNotification('Please fill in basic information before previewing', 'error');
+                return;
+            }
+            
+            // Open preview in new window or modal
+            showNotification('Opening preview...', 'info');
+            console.log('Preview data:', formData);
+        }
+
+        // Save draft
+        function saveDraft() {
+            showNotification('Saving draft...', 'info');
+            setTimeout(() => {
+                showNotification('Draft saved successfully!', 'success');
+            }, 1000);
+        }
+
+        // Cancel form
+        function cancelForm() {
+            if (confirm('Are you sure you want to cancel? All unsaved changes will be lost.')) {
+                window.location.href = 'vendor-dashboard.html';
+            }
+        }
+
+        // Set default dates
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const startDate = new Date(now.getTime() + 60 * 60 * 1000); // 1 hour from now
+            const endDate = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000); // 7 days from now
+            
+            document.getElementById('startDate').value = startDate.toISOString().slice(0, 16);
+            document.getElementById('endDate').value = endDate.toISOString().slice(0, 16);
+        });
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showNotification('Logging out...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
